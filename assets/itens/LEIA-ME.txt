@@ -1,0 +1,4 @@
+Modelos 3D dos itens: C4, armas, granadas, kit de desarme, colete etc.
+Formato preferido: .glb. Use o mesmo nome do id da arma no game.js para facilitar,
+por exemplo: ak47.glb, m4a4.glb, awp.glb, glock.glb, knife.glb, c4.glb, he.glb, flash.glb, smoke.glb.
+Anote a origem e a licença de cada arquivo em assets/LICENCAS.txt.

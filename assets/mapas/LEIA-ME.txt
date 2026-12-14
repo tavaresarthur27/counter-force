@@ -1,0 +1,2 @@
+Mapas: modelos 3D (.glb) ou texturas (paredes, chão, caixas) dos cenários.
+Anote a origem e a licença de cada arquivo em assets/LICENCAS.txt.
