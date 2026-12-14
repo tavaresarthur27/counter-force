@@ -5,3 +5,4 @@ assets/itens/armas/deagle.glb | "Desert Eagle Gun", attix84work | https://sketch
 assets/itens/armas/awp.glb | "AWP", altncaglar | https://sketchfab.com/3d-models/awp-4e5bdb0ec54144c68f0e6e47bf622483 | CC BY 4.0 (texturas reduzidas)
 assets/itens/armas/grenade.glb | "Grenade", DJMaesen | https://sketchfab.com/bumstrum | CC BY 4.0
 assets/itens/armas/ak47.glb, beretta.glb, bizon.glb | trazidos do Arena FPS pelo usuário | origem e licença NÃO registradas: confirmar antes de publicar
+assets/itens/armas/c4.glb | "C4 Explosive", _Vadim2020_ | https://sketchfab.com/3d-models/c4-explosive-617d754683114b6a8244ececbd03365e | CC BY 4.0 (texturas reduzidas)

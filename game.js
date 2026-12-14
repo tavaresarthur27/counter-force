@@ -412,14 +412,15 @@ const WMDL={
   glock:{f:'glock',len:.19,back:.12,gF:.22,pistol:1,rot:[0,PI/2,0],flip:1},
   deagle:{f:'deagle',len:.27,back:.12,gF:.2,pistol:1,flip:1},
   dual:{f:'beretta',len:.2,back:.12,gF:.22,pistol:1,flip:1},
-  he:{f:'grenade',nade:1}
+  he:{f:'grenade',nade:1},
+  c4:{f:'c4',nade:1,size:.2}
 };
 function prepWeapon(m,obj){
   const wrap=new THREE.Group(),inner=new THREE.Group();inner.add(obj);wrap.add(inner);
   obj.traverse(o=>{if(!o.isMesh)return;
     if(m.tint)o.material=new THREE.MeshStandardMaterial({color:m.tint,metalness:.3,roughness:.5});
     else [].concat(o.material).forEach(x=>{if(x.map){x.map.encoding=THREE.LinearEncoding;x.map.needsUpdate=true;}if(x.metalness!=null)x.metalness=Math.min(x.metalness,.35);x.needsUpdate=true;});});
-  if(m.nade){const b=new THREE.Box3().setFromObject(obj),sz=b.getSize(new THREE.Vector3()),c=b.getCenter(new THREE.Vector3()),k=.11/Math.max(sz.x,sz.y,sz.z);
+  if(m.nade){const b=new THREE.Box3().setFromObject(obj),sz=b.getSize(new THREE.Vector3()),c=b.getCenter(new THREE.Vector3()),k=(m.size||.11)/Math.max(sz.x,sz.y,sz.z);
     inner.scale.setScalar(k);inner.position.copy(c).multiplyScalar(-k);m.tpl=wrap;m.grip=new THREE.Vector3(0,-.03,.02);return;}
   if(m.rot)inner.rotation.set(m.rot[0],m.rot[1],m.rot[2]);
   if(m.flip)inner.rotation.y+=PI;
@@ -437,6 +438,7 @@ function loadWeapons(){
   if(!THREE.GLTFLoader||location.protocol==='file:')return;
   const L=new THREE.GLTFLoader();
   for(const id in WMDL)L.load('assets/itens/armas/'+WMDL[id].f+'.glb',g=>{
+    if(id==='c4')setBombModel(g.scene.clone());
     try{prepWeapon(WMDL[id],g.scene);}catch(e){console.warn('arma 3D',id,e);return;}
     for(const k in VM)if(k.startsWith(id+'_')){vmRoot.remove(VM[k]);delete VM[k];}
     if(P.cur===id)showVM(id);
@@ -523,6 +525,15 @@ function makeBomb(){
   bombMesh.visible=false;scene.add(bombMesh);
 }
 makeBomb();
+// troca as caixas da C4 no chão pelo modelo 3D (~40 cm, apoiado no chão), com o LED em cima
+function setBombModel(o){
+  o.position.set(0,0,0);o.rotation.set(0,0,0);o.scale.set(1,1,1);o.updateMatrixWorld(true);
+  const b=new THREE.Box3().setFromObject(o),sz=b.getSize(new THREE.Vector3()),c=b.getCenter(new THREE.Vector3()),k=.4/Math.max(sz.x,sz.y,sz.z);
+  o.traverse(n=>{if(n.isMesh)[].concat(n.material).forEach(x=>{if(x.map){x.map.encoding=THREE.LinearEncoding;x.map.needsUpdate=true;}x.needsUpdate=true;});});
+  o.scale.setScalar(k);o.position.set(-c.x*k,-b.min.y*k,-c.z*k);
+  for(const ch of[...bombMesh.children])if(ch!==bombLed)bombMesh.remove(ch);
+  bombMesh.add(o);bombLed.position.set(0,sz.y*k+.02,0);
+}
 
 function spawnPoints(team){const r=SPAWN[team],pts=[];for(let z=r[1];z<=r[3];z++)for(let x=r[0];x<=r[2];x++)if(!cell(x,z))pts.push({x:(x+.5)*CS,z:(z+.5)*CS});
   for(let i=pts.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[pts[i],pts[j]]=[pts[j],pts[i]];}return pts;}
